@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎀SmolPotato🎀</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ribeye+Marrow&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="potatoPage">
+
+    <h1 class="titleScript large"><b>❤More potato stuff❤</b></h1>
+
+    <!-- Fun Fact Button -->
+    <button class="mainButton" onclick="toggleFact()">Fun Fact!</button>
+    <span style="font-size:30px; margin-left: 10px;">❤🥔</span>
+
+    <!-- Fun Fact Box -->
+    <p id="factBox" class="funFactText dynapuff" style="font-size:20px;"></p>
+
+    <script>
+        function toggleFact() {
+            const box = document.getElementById("factBox");
+
+            const facts = [
+                "Space Spuds: In 1995, astronauts aboard the Space Shuttle Columbia grew potatoes — the first vegetable grown in space!",
+                "Ancient Origins: The Incas used potatoes to measure time by how long they took to cook.",
+                "Global Surprise: China is the world's largest producer of potatoes — not Ireland.",
+                "Vitamin Boost: A single raw potato gives about 50% of your daily Vitamin C.",
+                "Suspicious Spuds: Early Europeans thought potatoes were poisonous and fed them only to animals.",
+                "Earth Apples: In French, potatoes are called 'pomme de terre' — literally 'apple of the earth'.",
+                "Chip Accident: Potato chips were invented in 1853 because a customer complained their potatoes were too thick.",
+                "Tough Plants: Potatoes grow well in cold climates and high mountains.",
+                "Royal Trickery: King Frederick II of Prussia guarded potato fields to make people think they were valuable.",
+                "So Many Potatoes: Enough potatoes are grown yearly to circle the Earth six times if laid out in a line."
+            ];
+
+            // If hidden → show
+            if (!box.classList.contains("show")) {
+                box.textContent = facts[Math.floor(Math.random() * facts.length)];
+                box.classList.add("show");
+            } 
+            // If visible → hide
+            else {
+                box.classList.remove("show");
+                setTimeout(() => {
+                    box.textContent = "";
+                }, 500); // wait for fade-out animation
+            }
+        }
+    </script>
+
+    <h2 class="dynapuff" style="color:rgb(105,83,73)">🥔 Potato Timeline 🥔</h2>
+
+    <div class="potatoTimeline">
+
+        <div class="timelineEvent">
+            <span class="importantYear">8000 BC</span>
+            <p>Potatoes are first cultivated in the Andes Mountains of Peru and Bolivia.</p>
+        </div>
+
+        <div class="timelineEvent">
+            <span class="importantYear">1500s</span>
+            <p>Spanish explorers bring potatoes to Europe for the first time.</p>
+        </div>
+
+        <div class="timelineEvent">
+            <span class="importantYear">1700s</span>
+            <p>Potatoes spread across Europe and become a major food source.</p>
+        </div>
+
+        <div class="timelineEvent">
+            <span class="importantYear">1853</span>
+            <p>Potato chips are invented by chef George Crum in New York.</p>
+        </div>
+
+        <div class="timelineEvent">
+            <span class="importantYear">1995</span>
+            <p>Potatoes become the first vegetable grown in space aboard the Space Shuttle Columbia.</p>
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="buttonRow" style="margin-top: 30px;">
+        <a href="khadijahisamazing.html" class="mainButton">Back To Main Page</a>
+        <a href="khadijahisamzing3.html" class="mainButton">Potato Universe</a>
+        <a href="khadijahisamzing4.html" class="mainButton">Snack Potato</a>
+    </div>
+
+</body>
+</html>

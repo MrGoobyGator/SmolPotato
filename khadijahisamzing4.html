@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎀SmolPotato🎀</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ribeye+Marrow&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="potatoPage">
+
+    <h1 class="titleScript large"><b>🍴Snack Potato🍴</b></h1>
+
+<p class="dynapuff">Feeling hungry? Here are some recipes to satiate your hunger.😁
+
+</p>
+
+<h2 class="dynapuff">Choose a Recipe:</h2>
+
+<button class="mainButton" onclick="showRecipe('fries')" style="margin:20px 20px"> Dauphinoise Potatoes</button>
+<button class="mainButton" onclick="showRecipe('mash')" style="margin:20px 20px"> Cheesy & Crispy Potato Stacks</button>
+<button class="mainButton" onclick="showRecipe('baked')" style="margin:20px 20px"> Classic Baked Potato</button>
+<button class="mainButton" onclick="showRecipe('tots')" style="margin:20px 20px"> Fondant Potatoes</button>
+
+<div id="recipeDisplay" class="recipeCard dynapuff" style="display:none;"></div>
+
+<script>
+function showRecipe(type) {
+    const box = document.getElementById("recipeDisplay");
+
+    // If the same recipe is already open → hide it
+    if (box.dataset.current === type) {
+        box.style.display = "none";
+        box.dataset.current = "";
+        return;
+    }
+
+    const recipes = {
+        fries: `
+            <h2>🥔 Dauphinoise Potatoes</h2>
+            <p>A decadent French first-class meal. Perfect for a luxury lunch.</p>
+            <h3>Ingredients</h3>
+            <ul>
+                <li>500ml double cream</li>
+                <li>500ml milk</li>
+                <li>3 garlic cloves</li>
+		<li>8 large King Edward or Maris Piper potatoes(no idea what they are)</li>
+		<li>100g mozzarella(bc gruyere is sometimes not halal)</li>
+            </ul>
+            <h3>Steps</h3>
+            <ol>
+                <li>Heat oven to 190C/170C fan/gas 5.</li>
+                <li>Tip 500ml double cream, 500ml milk and 3 garlic cloves into a large saucepan and bring to a simmer.</li>
+                <li>Slice 8 large potatoes very finely, about 3-4mm, add them to the cream and simmer for 3 mins until just cooked.</li>
+		<li>Gently stir to separate the potato and stop it sinking and catching on the bottom of the pan.</li>
+		<li>Remove the potatoes with a slotted spoon and place in a wide shallow ovenproof dish so that they are about 5cm in depth.</li>
+		<li>Pour over the garlic infused cream (discarding the garlic) – just enough to seep through the layers and leave a little moisture on the surface.</li>
+		<li>Scatter over 100g grated gruyère cheese, if using, then bake for 30 mins until the potatoes are soft and browned – increase the heat for 5 mins if not brown enough.</li>
+            </ol>
+        `,
+        mash: `
+            <h2>🥣 Cheesy & Crispy Potato stacks</h2>
+            <p>Brilliant for parties or for a nice snack.</p>
+            <h3>Ingredients</h3>
+            <ul>
+                <li>2 cloves garlic</li>
+                <li>3 tbsp olive oil, and extra for the pan</li>
+                <li>1 tsp salt</li>
+                <li>1/2 tsp ground black pepper</li>
+		<li>1/4 tsp cayenne pepper</li>
+		<li>2 ounces of cheese(cheddar preffered)</li>
+		<li>11 1/2 pounds of Russet or Yukon Gold potatoes(still no idea on what they might be)</li>
+		<li>2 tbsp freshly chopped chives</li>
+            </ul>
+
+            <h3>Steps</h3>
+            <ol>
+                <li>1. Prep the oven & pan: Heat oven to 375°F (190°C).Coat a 12‑cup muffin tin with olive oil.</li>
+                <li>2. Make the garlic oil: Finely grate 2 garlic cloves into a bowl. Add: 3 tbsp olive oil, 1 tsp salt, ½ tsp black pepper, ¼ tsp cayenne. Whisk together.</li>
+                <li>3. Prep the cheese: Grate 2 oz cheese (about 1 cup). Set aside ¼ cup for broiling later.</li>
+		<li>4. Slice the potatoes: Peel 1.5 lbs potatoes. Slice very thinly (1/16 inch) using a mandoline or sharp knife. Toss all slices in the garlic oil until coated.</li>
+		<li>5. Build the stacks: In each muffin cup: add 4 potato slices, add a pinch of cheese, repeat 3 layers in total, divide any leftover slices evenly. Sprinkle remaining cheese on top.</li>
+		<li>6. Bake for 30 min until tender.</li>
+		<li>7. Broil for crispiness: Remove from oven. Set oven to broil (high). Add the reserved ¼ cup cheese on top. Broil 4 minutes until browned and crispy.</li>
+		<li>8. Serve: Loosen each stack with a small spatula. Transfer to a plate. Sprinkle with chopped chives if you like.</li>
+	</ol>
+        `,
+        baked: `
+            <h2>🥔 Classic Baked Potato</h2>
+            <p>Simple, warm, and perfect.</p>
+            <h3>Ingredients</h3>
+            <ul>
+                <li>1 large potato</li>
+                <li>Butter</li>
+                <li>Salt</li>
+                <li>Optional toppings</li>
+            </ul>
+            <h3>Steps</h3>
+            <ol>
+                <li>Poke holes in potato.</li>
+                <li>Bake until soft.</li>
+                <li>Add toppings.</li>
+            </ol>
+        `,
+       tots: `
+    <h2>🥔 Fondant Potatoes</h2>
+    <p>Golden, buttery, melt‑in‑the‑middle potatoes that taste like pure luxury.</p>
+
+    <h3>Ingredients</h3>
+    <ul>
+        <li>3–4 large Russet or Maris Piper potatoes(I have absolutely no idea what they are but...)</li>
+        <li>2 tbsp high‑heat oil</li>
+        <li>3 tbsp butter</li>
+        <li>3 garlic cloves (smashed)</li>
+        <li>Fresh thyme or rosemary</li>
+        <li>Chicken or vegetable stock</li>
+        <li>Salt & pepper</li>
+    </ul>
+
+    <h3>Steps</h3>
+    <ol>
+        <li>Peel potatoes and cut into thick cylinders (about 2 inches tall).</li>
+        <li>Soak in cold water for 5 minutes, then pat completely dry.</li>
+        <li>Heat oil in an oven‑safe pan and sear potatoes flat‑side down for 5–6 minutes until golden.</li>
+        <li>Flip potatoes and carefully remove excess oil from the pan.</li>
+        <li>Add butter, smashed garlic, and herbs. Let the butter foam and spoon it over the potatoes.</li>
+        <li>Pour in stock until it reaches halfway up the potatoes.</li>
+        <li>Bake at 400°F (200°C) for 25–30 minutes until tender and most liquid has reduced.</li>
+        <li>Spoon buttery pan juices over the potatoes before serving.</li>
+    </ol>
+
+        `
+    };
+
+    box.innerHTML = recipes[type];
+    box.style.display = "block";
+    box.dataset.current = type;
+
+    box.style.animation = "none;"
+    void box.offsetWidth;
+    box.style.animation = "popIn 0.4s ease-out";
+}
+</script>
+  <div class="buttonRow">
+                <a href="khadijahisamazing.html" class="mainButton">Back To Main Page</a>
+                <a href="khadijahisamzing2.html" class="mainButton">More Potato Stuff</a>
+                <a href="khadijahisamzing3.html" class="mainButton">Potato Universe</a>
+            </div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎀SmolPotato🎀</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ribeye+Marrow&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="potatoPage">
+
+    <h1 class="titleScript large"><b>❤Another Universe of Potatoes❤</b></h1>
+
+    <h2 class="dynapuff" style="color:rgb(105,83,73)">🥔 Potato Personality Quiz 🥔</h2>
+
+    <div id="quizBox" class="dynapuff" style="font-size:20px;">
+
+        <!-- QUESTION 1 -->
+        <p><b>1. Your friend group is trying to decide on a movie to watch. What’s your role in the debate?</b></p>
+        <label><input type="radio" name="q1" value="fry"> The Influencer: I’ve already seen the trailers for everything. I somehow convince everyone that the movie I want to see was actually their idea.</label><br>
+        <label><input type="radio" name="q1" value="mash"> The Cozy One: I don’t care about the movie; I’m just here to make sure everyone has a blanket and a comfortable spot to sit.</label><br>
+        <label><input type="radio" name="q1" value="tot"> The Wild Card: I suggest a weird indie horror or a 2000s cartoon, then start a separate conversation about why birds aren't real.</label><br>
+        <label><input type="radio" name="q1" value="baked"> The Observer: I sit on the edge of the couch, nodding along. I’ll watch whatever they pick as long as no one asks me to choose.</label><br><br>
+
+        <!-- QUESTION 2 -->
+        <p><b>2. What is your energy level?</b></p>
+        <label><input type="radio" name="q2" value="mash"> Calm and soft</label><br>
+        <label><input type="radio" name="q2" value="tot"> Tiny but fun and chaotic</label><br>
+        <label><input type="radio" name="q2" value="baked"> Kind, but shy and confined</label><br>
+        <label><input type="radio" name="q2" value="fry"> Hyper and attention-grabbing</label><br><br>
+
+        <!-- QUESTION 3 -->
+        <p><b>3. What kind of things do you do?</b></p>
+        <label><input type="radio" name="q3" value="fry"> Socialize with others</label><br>
+        <label><input type="radio" name="q3" value="tot"> Cause chaos</label><br>
+        <label><input type="radio" name="q3" value="baked"> Hide in bed all day</label><br>
+        <label><input type="radio" name="q3" value="mash"> Crafting</label><br><br>
+
+        <!-- QUESTION 4 -->
+        <p><b>4. You’ve just been invited to a last-minute party. How do you show up?</b></p>
+        <label><input type="radio" name="q4" value="fry"> The Main Event: I show up exactly when the vibe is peaking. I know half the people there, and by the end of the night, I’ll know the other half.</label><br>
+        <label><input type="radio" name="q4" value="baked"> The Wallflower: I’ll go, but I’m staying in the kitchen near the dog. I might leave early without saying goodbye to avoid the "big" exit.</label><br>
+        <label><input type="radio" name="q4" value="mash"> The Human Hug: I bring a bunch of snacks or a cozy gift for the host. I’ll spend the whole night having one really deep, lovely conversation on a comfortable sofa.</label><br>
+        <label><input type="radio" name="q4" value="tot"> The Tornado: I’m there in 10 minutes with a bag of random snacks and a loud story. I’ll probably break a glass, but everyone will be laughing.</label><br><br>
+
+        <!-- SUBMIT BUTTON -->
+        <button class="mainButton" onclick="getPersonality()" style="margin:20px 20px">Reveal My Potato Self</button>
+
+        <!-- RESULT BOX -->
+        <p id="result" style="display:none; margin-top:20px; font-size:22px;"></p>
+
+        <!-- RETAKE BUTTON -->
+        <button class="mainButton" onclick="resetQuiz()" style="margin:20px 20px">Retake Quiz</button>
+
+    </div>
+
+
+
+  <script>
+function getPersonality() {
+    const q1 = document.querySelector('input[name="q1"]:checked');
+    const q2 = document.querySelector('input[name="q2"]:checked');
+    const q3 = document.querySelector('input[name="q3"]:checked');
+    const q4 = document.querySelector('input[name="q4"]:checked');
+
+    const missing = [];
+    if (!q1) missing.push("1");
+    if (!q2) missing.push("2");
+    if (!q3) missing.push("3");
+    if (!q4) missing.push("4");
+
+    if (missing.length > 0) {
+        alert("Make sure you choose an answer for question(s): " + missing.join(", "));
+        return;
+    }
+
+    let scores = { fry: 0, mash: 0, tot: 0, baked: 0 };
+
+    scores[q1.value]++;
+    scores[q2.value]++;
+    scores[q3.value]++;
+    scores[q4.value]++;
+
+    let highest = "";
+    let maxPoints = 0;
+
+    for (let type in scores) {
+        if (scores[type] > maxPoints) {
+            maxPoints = scores[type];
+            highest = type;
+        }
+    }
+
+    let descriptions = {
+        fry: "🍟 You are a Fry! Crispy, energetic, and popular.",
+        mash: "🥣 You are Mashed Potatoes! Soft, comforting, and loved by everyone.",
+        tot: "🟫 You are a Tater Tot! Chaotic, tiny, and full of energy.",
+        baked: "🥔 You are a Baked Potato! Kind, shy, and full of hidden potential."
+    };
+
+    const resultBox = document.getElementById("result");
+    resultBox.textContent = descriptions[highest];
+    resultBox.style.display = "block";
+
+    resultBox.classList.remove("show");
+    setTimeout(() => resultBox.classList.add("show"), 10);
+}
+
+function resetQuiz() {
+    const radios = document.querySelectorAll('input[type="radio"]');
+    radios.forEach(r => r.checked = false);
+
+    const resultBox = document.getElementById("result");
+    resultBox.style.display = "none";
+    resultBox.classList.remove("show");
+
+    document.getElementById("quizBox").scrollIntoView({ behavior: "smooth" });
+}
+</script>
+  <div class="buttonRow">
+                <a href="khadijahisamazing.html" class="mainButton">Back To Main Page</a>
+                <a href="khadijahisamzing2.html" class="mainButton">More Potato Stuff</a>
+                <a href="khadijahisamzing4.html" class="mainButton">Snack Potato</a>
+            </div>
+
+</body>
+</html>

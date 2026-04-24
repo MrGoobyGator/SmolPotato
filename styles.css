@@ -1,0 +1,266 @@
+/* GLOBAL PAGE STYLING */
+body {
+    background-color: rgb(230, 204, 179);
+    margin: 0;
+    padding: 0;
+}
+
+/* PAGE WRAPPER */
+.potatoPage {
+    margin: 30px;
+    padding: 30px;
+    border: 8px dashed rgb(105,83,73);
+    animation: pulseGlow 2s infinite;
+    box-shadow: 0 0 15px rgb(150, 120, 90), 0 0 35px rgb(120, 90, 60);
+}
+
+/* ANIMATION */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 15px rgb(120, 90, 60), 0 0 40px rgb(90, 60, 40);
+    }
+    50% {
+        box-shadow: 0 0 25px rgb(150, 120, 90), 0 0 60px rgb(120, 90, 60);
+    }
+    100% {
+        box-shadow: 0 0 15px rgb(120, 90, 60), 0 0 40px rgb(90, 60, 40);
+    }
+}
+
+#factBox {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#factBox.show {
+    opacity: 1;
+    transform: translateY(0);
+
+
+}
+
+.show {
+    opacity: 1;
+}
+
+/* BUTTONS & LINKS */
+.mainButton {
+    font-family: 'DynaPuff', system-ui;
+    text-decoration: none;
+    color: black;
+    padding: 10px 20px;
+    background-color: rgb(245, 209, 169);
+    border-radius: 10px;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 15px;
+    outline: none;
+}
+
+/* TITLES */
+.titleScript {
+    font-family: 'Sacramento', cursive;
+    color: rgb(105,83,73);
+    text-align: center;
+}
+
+.titleScript.large {
+    font-size: 100px;
+}
+
+.subtitle {
+    font-family: 'DynaPuff', system-ui;
+    text-align: center;
+}
+
+/* TEXT FONTS */
+.ribeye {
+    font-family: 'Ribeye Marrow', serif;
+}
+
+.dynapuff {
+    font-family: 'DynaPuff', system-ui;
+}
+
+.sacramento {
+    font-family: 'Sacramento', cursive;
+}
+
+/* LAYOUT HELPERS */
+.flexRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+/* FUN FACT ANIMATION */
+.funFactText {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.funFactText.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TIMELINE */
+.potatoTimeline {
+    border-left: 4px dashed rgb(105,83,73);
+    margin: 30px 0;
+    padding-left: 20px;
+}
+
+.timelineEvent {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.timelineEvent::before {
+    content: "🥔";
+    position: absolute;
+    left: -32px;
+    top: 0;
+    font-size: 20px;
+}
+
+.importantYear {
+    font-weight: bold;
+    font-family: 'DynaPuff', system-ui;
+    color: rgb(105,83,73);
+    font-size: 22px;
+}
+
+.timelineEvent p {
+    font-family: 'Ribeye Marrow', cursive;
+    color: rgb(105,83,73);
+    font-size: 20px;
+}
+
+.leftSide {
+    max-width: 500px;
+}
+
+.potatoImage {
+    border-radius: 20px;
+    max-width: 300px;
+    width: 100%;
+
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.recipeCard {
+    background-color: rgb(245, 209, 169);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0px;
+    border: 4px dashed rgb(105,83,73);
+    box-shadow: 0 0 10px rgb(150,120,90);
+    animation: popIn 0.4s ease-out;
+}
+/* Centers the dropdown */
+.dropdown-wrapper {
+  margin-top: 30px;
+}
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* The button (soft, cute, potato-coloured) */
+.dropbtn {
+  background: rgb(212, 188, 165); /* warm potato brown */
+  color: #3b2a1a;      /* dark potato skin brown */
+  padding: 12px 24px;
+  font-family: "DynaPuff", sans-serif;
+  font-size: 20px;
+  border: none;
+  border-radius: 14px; /* soft rounded rectangle */
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8a5a2e;
+  transition: transform 0.15s ease;
+}
+
+/* Button hover */
+.dropbtn:hover {
+  transform: scale(1.05);
+}
+
+/* Dropdown box */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #f7e4c3; /* soft creamy potato flesh colour */
+  border-radius: 12px;
+  min-width: 180px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  padding: 10px 0;
+  border: 2px solid;
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: #3b2a1a;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-family: "Quicksand", sans-serif;
+}
+
+/* Hover on links */
+.dropdown-content a:hover {
+  background-color: #f0d7a8;
+}
+
+
+
+/* Dropdown content */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: rgb(230, 204, 179);
+  min-width: 180px;
+  border-radius: 12px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  padding: 10px 0;
+  z-index: 1;
+}
+
+/* Links inside dropdown */
+.dropdown-content a {
+  color: #3b2a1a;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-family: "Quicksand", sans-serif;
+}
+
+.dropdown-content a:hover {
+  background-color: #f0d7a8;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
